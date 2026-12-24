@@ -1,0 +1,16 @@
+[project]
+name = "mcp-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "dishka>=1.10.1",
+    "dishka-fastmcp>=3.3.1",
+    "fastmcp>=4.2.11",
+    "greenlet>=3.5.6",
+    "httpx>=0.29.0",
+    "sqlalchemy>=2.1.10",
+]
