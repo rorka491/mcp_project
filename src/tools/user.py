@@ -1,3 +1,5 @@
+from typing import Literal
+
 from fastmcp import FastMCP
 from dishka_fastmcp import inject, FromDishka
 from src.db.uow import UnitOfWork
@@ -34,24 +36,23 @@ def register_tools(mcp: FastMCP):
     @mcp.tool
     @inject
     async def get_user(
-        user_id: int, 
+        id: int, 
         uow: FromDishka[UnitOfWork]
     ) -> UserSchema | None:
-        async with uow.transaction:
-            user = await uow.user_repo.get_by_id(user_id)
-            if user is None:
-                return None
+        user = await uow.user_repo.get_by_id(id)
+        if user is None:
+            return None
         return UserSchema.model_validate(user)
 
     @mcp.tool
     @inject
     async def update_user(
-        user_id: int,
+        id: int,
         data: UserUpdateSchema,
         uow: FromDishka[UnitOfWork],
     ) -> UserSchema | None:
         async with uow.transaction:
-            user = await uow.user_repo.get_by_id(user_id)
+            user = await uow.user_repo.get_by_id(id)
             if user is None:
                 return None
             user = await uow.user_repo.update(user, **data.model_dump())
@@ -66,3 +67,14 @@ def register_tools(mcp: FastMCP):
         async with uow.transaction:
             user = await uow.user_repo.create(username=username)
         return UserSchema.model_validate(user)
+
+    @mcp.tool
+    @inject
+    async def delete_user(
+        id: int,
+        uow: FromDishka[UnitOfWork],
+    ) -> dict[Literal["is_deleted"], bool]:
+        async with uow.transaction:
+           is_deleted = await uow.user_repo.delete_by_id(id)
+
+        return {"is_deleted": is_deleted}

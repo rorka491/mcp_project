@@ -1,4 +1,4 @@
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from uuid import UUID
 
 
@@ -17,6 +17,16 @@ class BaseRepository[M]:
         stmt = select(self.model)
         result = await self.session.execute(stmt)
         return list(result.scalars().all())
+
+    async def delete_by_id(
+        self,
+        id: int,
+    ) -> bool:
+        result = await self.session.execute(
+            delete(self.model).where(self.model.id == id) # type: ignore
+        )
+        return result.rowcount > 0
+        
 
     async def paginate(
         self,
