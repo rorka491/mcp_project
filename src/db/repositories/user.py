@@ -8,8 +8,3 @@ class UserRepository(BaseRepository[User]):
     async def create(self, username: str) -> User:
         user = User(username=username)
         return await self.save(user)
-
-
-
-
-
