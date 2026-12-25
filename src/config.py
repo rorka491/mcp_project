@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     open_weather_api_key: str
 
     postgres_user: str = "postgres"
-    postgres_password: str
+    postgres_password: str = "postgres"
     postgres_host: str = "localhost"
     postgres_port: int = 5432
     postgres_db: str = "mcp"
@@ -21,8 +21,6 @@ class Settings(BaseSettings):
             f"postgresql+asyncpg://{self.postgres_user}:{password}"
             f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
         )
-
-
 
 
 

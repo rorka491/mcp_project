@@ -21,3 +21,4 @@ def register_tools(mcp: FastMCP):
         )
         return WeatherSchema.model_validate(weather)
 
+    
